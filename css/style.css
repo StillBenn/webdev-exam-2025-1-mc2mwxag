@@ -1,0 +1,82 @@
+/* Собственные стили сайта. Основное оформление сделано на Bootstrap. */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+}
+
+/* Уведомления остаются видны при прокрутке страницы */
+.notifications {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 1100;
+}
+
+.notifications .alert {
+    margin-top: 0.75rem;
+}
+
+.description-short {
+    display: inline-block;
+    max-width: 260px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    cursor: help;
+}
+
+.tutor-photo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+.map {
+    width: 100%;
+    height: 460px;
+}
+
+.resource-list {
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+.resource-card {
+    cursor: pointer;
+}
+
+.resource-card:hover {
+    border-color: var(--bs-primary);
+}
+
+/* Кнопки действий в таблицах: в строку, на телефоне друг под другом */
+.action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+.action-buttons .btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .map {
+        height: 320px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+}
