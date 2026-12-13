@@ -54,12 +54,14 @@ function addHours(time, hours) {
     return String(end).padStart(2, '0') + time.slice(2, 5);
 }
 
+// Даты начала курса без повторов; прошедшие даты не предлагаются
 function getCourseDates(course) {
+    const today = toDateString(new Date());
     const dates = course.start_dates.map(function (item) {
         return item.slice(0, 10);
     });
     return dates.filter(function (date, index) {
-        return dates.indexOf(date) === index;
+        return dates.indexOf(date) === index && date > today;
     }).sort();
 }
 
